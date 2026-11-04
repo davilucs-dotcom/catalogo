@@ -24,8 +24,18 @@ if (in_array($material, $validMaterials, true)) {
 $statement = database()->prepare('SELECT id, title, slug, category, material, price_from, image_path FROM products WHERE ' . implode(' AND ', $filters) . ' ORDER BY featured DESC, created_at DESC');
 $statement->execute($params);
 $products = $statement->fetchAll();
+$filterUrl = static function (string $categoryFilter, string $materialFilter): string {
+    $query = array_filter(
+        ['categoria' => $categoryFilter, 'material' => $materialFilter],
+        static fn (string $value): bool => $value !== ''
+    );
+
+    return 'catalogo.php' . ($query ? '?' . http_build_query($query) : '');
+};
 
 $pageTitle = 'Catálogo | Alma Joias';
+$pageDescription = 'Explore alianças e joias artesanais em ouro 18k e prata. Veja os modelos e converse com o ateliê sobre um orçamento.';
+$ogImage = 'assets/images/joia-07-aliancas.jpg';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="catalog-intro">
@@ -34,26 +44,19 @@ require __DIR__ . '/includes/header.php';
     <p>Conheça criações feitas à mão e encontre a inspiração para a sua próxima joia.</p>
 </section>
 <section class="section catalog-section">
-    <form class="filters" method="get" action="catalogo.php">
-        <label>Categoria
-            <select name="categoria">
-                <option value="">Todas as peças</option>
-                <?php foreach (categories() as $key => $label): ?>
-                    <option value="<?= e($key) ?>" <?= $category === $key ? 'selected' : '' ?>><?= e($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </label>
-        <label>Material
-            <select name="material">
-                <option value="">Todos os materiais</option>
-                <?php foreach (materials() as $key => $label): ?>
-                    <option value="<?= e($key) ?>" <?= $material === $key ? 'selected' : '' ?>><?= e($label) ?></option>
-                <?php endforeach; ?>
-            </select>
-        </label>
-        <button class="button button-dark filter-button" type="submit">Filtrar peças</button>
-        <?php if ($category || $material): ?><a class="clear-filters" href="catalogo.php">Limpar filtros</a><?php endif; ?>
-    </form>
+    <nav class="chips" aria-label="Filtrar por categoria">
+        <a class="chip <?= $category === '' ? 'is-active' : '' ?>" href="<?= e($filterUrl('', $material)) ?>" <?= $category === '' ? 'aria-current="page"' : '' ?>>Todas as peças</a>
+        <?php foreach (categories() as $key => $label): ?>
+            <a class="chip <?= $category === $key ? 'is-active' : '' ?>" href="<?= e($filterUrl($key, $material)) ?>" <?= $category === $key ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
+        <?php endforeach; ?>
+    </nav>
+    <nav class="chips" aria-label="Filtrar por material">
+        <a class="chip <?= $material === '' ? 'is-active' : '' ?>" href="<?= e($filterUrl($category, '')) ?>" <?= $material === '' ? 'aria-current="page"' : '' ?>>Todos os materiais</a>
+        <?php foreach (materials() as $key => $label): ?>
+            <a class="chip <?= $material === $key ? 'is-active' : '' ?>" href="<?= e($filterUrl($category, $key)) ?>" <?= $material === $key ? 'aria-current="page"' : '' ?>><?= e($label) ?></a>
+        <?php endforeach; ?>
+    </nav>
+    <p class="catalog-result-count" aria-live="polite"><?= count($products) ?> <?= count($products) === 1 ? 'peça encontrada' : 'peças encontradas' ?></p>
 
     <?php if ($products): ?>
         <div class="product-grid catalog-grid">

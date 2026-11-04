@@ -5,103 +5,119 @@ $featuredProducts = database()->query(
     'SELECT id, title, slug, material, price_from, image_path FROM products WHERE is_active = 1 AND featured = 1 ORDER BY created_at DESC LIMIT 3'
 )->fetchAll();
 
-$pageTitle = 'Alma Joias | Feitas para a sua história';
+$atelier = [
+    ['joia-02-anel-coracao', 'Anel dourado com desenho de coração em caixa preta', 'Detalhes feitos à mão', 'is-large'],
+    ['joia-03-anel-esmeralda-formatura', 'Anel dourado com pedra verde em estojo de formatura', 'Cor e personalidade', ''],
+    ['joia-05-anel-rubi', 'Anel dourado vazado com pedra vermelha em formato navete', 'Uma peça que chama atenção', ''],
+    ['joia-04-anel-esmeralda-quadrado', 'Anel dourado com pedra verde quadrada em estojo', 'Brilho em cada ângulo', ''],
+    ['joia-08-pulseira-no-pulso', 'Pulseira dourada de elos apresentada no pulso', 'Para usar todos os dias', ''],
+];
+
+$faq = [
+    ['Posso usar meu ouro antigo?', 'Podemos avaliar o seu ouro para reaproveitamento na fabricação de uma nova peça. A pesagem é registrada em vídeo, e explicamos as possibilidades e o orçamento antes de você decidir.'],
+    ['Quanto tempo leva para ficar pronta?', 'O prazo depende do modelo e dos detalhes escolhidos. Confirmamos o prazo junto com o orçamento, antes de iniciar a produção.'],
+    ['Como descubro o tamanho do meu aro?', 'Se não souber seu aro, converse com a gente pelo WhatsApp antes de pedir o orçamento. Podemos orientar você sobre como confirmar a medida.'],
+    ['Os preços do site são finais?', 'Não. Os valores são estimativas “a partir de”. O orçamento é confirmado pelo atendimento de acordo com os detalhes da peça.'],
+    ['Quais materiais vocês trabalham?', 'O catálogo apresenta peças em ouro 18k e prata. A disponibilidade de material, acabamento e pedras pode ser confirmada no atendimento.'],
+];
+
+$pageTitle = 'Alma Joias | Alianças e joias feitas à mão sob encomenda';
+$pageDescription = 'Alianças e joias em ouro 18k e prata feitas à mão. Converse sobre reaproveitar seu ouro antigo e peça um orçamento pelo WhatsApp.';
+$ogImage = 'assets/images/joia-07-aliancas.jpg';
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="hero">
-    <div class="hero-image" role="img" aria-label="Aliança de ouro artesanal em destaque"></div>
+    <div class="hero-image">
+        <?= picture('joia-07-aliancas', 'Par de alianças douradas em um estojo claro', [
+            'loading' => 'eager',
+            'priority' => true,
+            'width' => 590,
+            'height' => 1042,
+            'sizes' => '(max-width: 650px) 100vw, 50vw',
+        ]) ?>
+    </div>
     <div class="hero-content">
-        <span class="eyebrow"><span class="eyebrow-line"></span> JOIAS COM SIGNIFICADO</span>
+        <span class="eyebrow"><span class="eyebrow-line"></span> ALIANÇAS E JOIAS SOB ENCOMENDA</span>
         <h1>O ouro muda.<br><em>A história permanece.</em></h1>
         <p>Peças feitas à mão, sob medida para acompanhar o que realmente importa — inclusive com o ouro que já é seu.</p>
-        <a class="button button-dark" href="catalogo.php">Encontre a sua peça <span aria-hidden="true">↗</span></a>
-        <div class="hero-note"><span class="note-sparkle">✳</span> Do primeiro desenho ao último polimento,<br>cada detalhe tem intenção.</div>
+        <ul class="hero-chips" aria-label="Diferenciais">
+            <li>Ouro 18k e prata</li>
+            <li>Feito à mão</li>
+            <li>Pesagem em vídeo</li>
+        </ul>
+        <div class="hero-actions">
+            <a class="button button-dark" href="catalogo.php">Ver catálogo <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="<?= e(whatsapp_url('Olá! Quero fazer um orçamento de uma joia sob encomenda.')) ?>" target="_blank" rel="noopener noreferrer">Orçamento no WhatsApp</a>
+        </div>
+        <div class="hero-note"><span class="note-sparkle" aria-hidden="true">✳</span> Do primeiro desenho ao último polimento,<br>cada detalhe tem intenção.</div>
     </div>
-    <div class="hero-index"><span>01</span> / 03</div>
 </section>
 
 <section class="trust-strip" aria-label="Diferenciais">
-    <div><span class="trust-icon">✳</span><span>Feito à mão<br><small>no nosso ateliê</small></span></div>
-    <div><span class="trust-icon">◈</span><span>Ouro com origem<br><small>e transparência</small></span></div>
-    <div><span class="trust-icon">♡</span><span>Feito para você<br><small>e para durar</small></span></div>
+    <div><span class="trust-icon" aria-hidden="true">✳</span><span>Feito à mão<br><small>no nosso ateliê</small></span></div>
+    <div><span class="trust-icon" aria-hidden="true">◈</span><span>Ouro 18k e prata<br><small>com pesagem registrada</small></span></div>
+    <div><span class="trust-icon" aria-hidden="true">♡</span><span>Sob medida<br><small>para você e para durar</small></span></div>
 </section>
 
-<section class="section value-section" id="nosso-processo">
+<section class="section value-section">
     <div class="value-image-wrap">
-        <img src="assets/images/joia-02-anel-coracao.jpeg" alt="Anel dourado com desenho de coração em caixa de presente" loading="lazy">
+        <?= picture('joia-06-pulseiras-elo', 'Pulseiras douradas de elos apresentadas sobre uma luva preta', [
+            'width' => 590,
+            'height' => 1042,
+            'sizes' => '(max-width: 900px) 100vw, 50vw',
+        ]) ?>
         <span class="image-caption">A beleza também está no processo.</span>
     </div>
     <div class="value-copy">
         <span class="eyebrow">UMA NOVA VIDA PARA O SEU OURO</span>
         <h2>O que já é seu<br>pode <em>brilhar de novo.</em></h2>
-        <p>Uma joia antiga guarda memórias. Nós transformamos esse ouro em uma peça nova, feita para o seu momento de agora — sem apagar a história que veio antes.</p>
+        <p>Uma joia antiga guarda memórias. Converse com a gente sobre transformar seu ouro em uma peça nova, feita para o seu momento de agora.</p>
         <div class="transparency-card">
-            <span class="transparency-icon">◉</span>
-            <div><strong>Transparência, de verdade.</strong><p>A pesagem do seu ouro é registrada em vídeo. Você acompanha cada etapa, do antes ao depois.</p></div>
+            <span class="transparency-icon" aria-hidden="true">◉</span>
+            <div><strong>Transparência, de verdade.</strong><p>A pesagem do seu ouro é registrada em vídeo. Você acompanha o peso antes e depois do processo.</p></div>
         </div>
-        <a class="text-link" href="<?= e(whatsapp_url('Olá! Quero saber como reaproveitar meu ouro antigo.')) ?>" target="_blank" rel="noopener noreferrer">Converse sobre seu ouro <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="<?= e(whatsapp_url('Olá! Quero saber se meu ouro antigo pode ser reaproveitado em uma nova joia.')) ?>" target="_blank" rel="noopener noreferrer">Converse sobre seu ouro <span aria-hidden="true">↗</span></a>
     </div>
+</section>
+
+<section class="section process-section" id="nosso-processo" aria-labelledby="como-funciona">
+    <div class="section-heading">
+        <div><span class="eyebrow">COMO FUNCIONA</span><h2 id="como-funciona">Da conversa à joia<br><em>em quatro passos.</em></h2></div>
+    </div>
+    <ol class="steps">
+        <li><h3>Conte sua ideia</h3><p>Escolha uma peça do catálogo ou explique pelo WhatsApp o que gostaria de criar.</p></li>
+        <li><h3>Converse sobre o ouro</h3><p>Se quiser reaproveitar ouro antigo, avaliamos a peça e registramos a pesagem em vídeo.</p></li>
+        <li><h3>Receba seu orçamento</h3><p>Apresentamos os detalhes e o valor estimado para você avaliar antes de confirmar.</p></li>
+        <li><h3>Feita sob encomenda</h3><p>Com o pedido alinhado, sua joia é produzida artesanalmente. O prazo é informado no orçamento.</p></li>
+    </ol>
 </section>
 
 <section class="section atelier-section">
     <div class="section-heading">
-        <div>
-            <span class="eyebrow">PEÇAS DO NOSSO ATELIÊ</span>
-            <h2>Feitas com cuidado.<br><em>Feitas para durar.</em></h2>
-        </div>
-        <p>Algumas das joias criadas e escolhidas com carinho em nosso ateliê.</p>
+        <div><span class="eyebrow">PEÇAS DO NOSSO ATELIÊ</span><h2>Feitas com cuidado.<br><em>Feitas para durar.</em></h2></div>
+        <p>Algumas das joias criadas em nosso ateliê.</p>
     </div>
-    <div class="atelier-gallery">
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-01-pulseira-coracao.jpeg" alt="Pulseira dourada com pingente de coração dentro da caixa de presente" loading="lazy">
-            <figcaption>Um presente com significado</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-02-anel-coracao.jpeg" alt="Anel dourado com desenho de coração em caixa preta" loading="lazy">
-            <figcaption>Detalhes feitos à mão</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-03-anel-esmeralda.jpeg" alt="Anel dourado com pedra verde dentro de estojo preto" loading="lazy">
-            <figcaption>Cor e personalidade</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-04-anel-rubi.jpeg" alt="Anel dourado com pedra vermelha sobre tecido claro" loading="lazy">
-            <figcaption>Uma peça que chama atenção</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-05-pulseiras-elo.jpeg" alt="Pulseiras douradas de elos sobre uma luva escura" loading="lazy">
-            <figcaption>Trabalho em cada elo</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-06-aliancas.jpeg" alt="Par de alianças douradas em estojo claro" loading="lazy">
-            <figcaption>Um novo capítulo a dois</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-07-pulseira-no-pulso.jpeg" alt="Pulseira dourada sendo apresentada no pulso" loading="lazy">
-            <figcaption>Beleza para acompanhar você</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-08-pulseiras-na-mao.jpeg" alt="Pulseiras douradas de elos apresentadas na mão" loading="lazy">
-            <figcaption>Textura e brilho de perto</figcaption>
-        </figure>
-        <figure class="atelier-photo">
-            <img src="assets/images/joia-09-pulseiras-na-mao-detalhe.jpeg" alt="Detalhe de pulseiras douradas de elos sobre uma luva escura" loading="lazy">
-            <figcaption>Prontas para uma nova história</figcaption>
-        </figure>
+    <div class="atelier-gallery is-mosaic">
+        <?php foreach ($atelier as [$file, $alt, $caption, $class]): ?>
+            <figure class="atelier-photo <?= e($class) ?>">
+                <?= picture($file, $alt, ['sizes' => $class ? '(max-width: 650px) 100vw, 50vw' : '(max-width: 650px) 50vw, 25vw']) ?>
+                <figcaption><?= e($caption) ?></figcaption>
+            </figure>
+        <?php endforeach; ?>
     </div>
     <a class="button button-dark atelier-contact" href="<?= e(whatsapp_url('Olá! Vi as peças do ateliê e gostaria de saber mais sobre uma joia.')) ?>" target="_blank" rel="noopener noreferrer">Gostou de alguma? Fale com a gente <span aria-hidden="true">↗</span></a>
 </section>
 
 <section class="section collection-section">
     <div class="section-heading">
-        <div><span class="eyebrow">FEITAS COM INTENÇÃO</span><h2>Escolhas que contam<br><em>a sua história.</em></h2></div>
+        <div><span class="eyebrow">DO CATÁLOGO</span><h2>Escolhas que contam<br><em>a sua história.</em></h2></div>
         <a class="text-link" href="catalogo.php">Ver todas as peças <span aria-hidden="true">↗</span></a>
     </div>
     <?php if ($featuredProducts): ?>
         <div class="product-grid">
             <?php foreach ($featuredProducts as $product): ?>
                 <article class="product-card">
-                    <a class="product-image" href="produto.php?slug=<?= urlencode($product['slug']) ?>">
+                    <a class="product-image" href="produto.php?slug=<?= urlencode($product['slug']) ?>" aria-label="Ver <?= e($product['title']) ?>">
                         <img src="<?= e(product_image($product['image_path'])) ?>" alt="<?= e($product['title']) ?>" loading="lazy">
                         <span class="image-arrow" aria-hidden="true">↗</span>
                     </a>
@@ -114,6 +130,15 @@ require __DIR__ . '/includes/header.php';
     <?php else: ?>
         <p class="empty-note">Estamos preparando novidades. <a href="catalogo.php">Explore o catálogo completo.</a></p>
     <?php endif; ?>
+</section>
+
+<section class="section faq-section" aria-labelledby="faq-titulo">
+    <div class="section-heading"><div><span class="eyebrow">DÚVIDAS FREQUENTES</span><h2 id="faq-titulo">Antes de pedir,<br><em>vale saber.</em></h2></div></div>
+    <div class="faq-list">
+        <?php foreach ($faq as [$question, $answer]): ?>
+            <details><summary><?= e($question) ?></summary><p><?= e($answer) ?></p></details>
+        <?php endforeach; ?>
+    </div>
 </section>
 
 <section class="closing-banner">

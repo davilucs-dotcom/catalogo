@@ -1,6 +1,17 @@
 <?php
 $pageTitle = $pageTitle ?? 'Alma Joias | Feitas para a sua história';
 $pageDescription = $pageDescription ?? 'Joias artesanais feitas sob encomenda, com transparência e a possibilidade de transformar seu ouro em uma nova história.';
+$siteName = 'Alma Joias';
+$requestHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+if (!preg_match('/\A[a-zA-Z0-9.:[\]-]+\z/', $requestHost)) {
+    $requestHost = 'localhost';
+}
+$scheme = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+$basePath = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+$baseUrl = $scheme . '://' . $requestHost . ($basePath === '/' || $basePath === '.' ? '' : rtrim($basePath, '/')) . '/';
+$ogImage = $ogImage ?? 'assets/images/joia-07-aliancas.jpg';
+$ogImageUrl = preg_match('/\Ahttps?:\/\//i', $ogImage) ? $ogImage : $baseUrl . ltrim($ogImage, '/');
+$cssVersion = (string) filemtime(__DIR__ . '/../assets/css/style.css');
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -9,11 +20,21 @@ $pageDescription = $pageDescription ?? 'Joias artesanais feitas sob encomenda, c
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="<?= e($pageDescription) ?>">
     <meta name="theme-color" content="#f8f6f1">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="<?= e($siteName) ?>">
+    <meta property="og:title" content="<?= e($pageTitle) ?>">
+    <meta property="og:description" content="<?= e($pageDescription) ?>">
+    <meta property="og:image" content="<?= e($ogImageUrl) ?>">
+    <meta name="twitter:card" content="summary_large_image">
     <title><?= e($pageTitle) ?></title>
-    <link rel="preconnect" href="https://images.unsplash.com">
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+    <link rel="stylesheet" href="assets/css/style.css?v=<?= e($cssVersion) ?>">
 </head>
-<body>
+<body class="<?= e($bodyClass ?? '') ?>">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header">
     <a class="brand" href="index.php" aria-label="Alma Joias, página inicial">
         <span class="brand-mark" aria-hidden="true">A</span>
@@ -29,4 +50,4 @@ $pageDescription = $pageDescription ?? 'Joias artesanais feitas sob encomenda, c
         <a class="nav-contact" href="<?= e(whatsapp_url('Olá! Gostaria de conversar sobre uma joia sob encomenda.')) ?>" target="_blank" rel="noopener noreferrer">Fale com uma especialista <span aria-hidden="true">↗</span></a>
     </nav>
 </header>
-<main>
+<main id="conteudo">

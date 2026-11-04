@@ -18,16 +18,22 @@ $gallery = json_decode($product['gallery'] ?: '[]', true);
 $images = array_values(array_filter(array_merge([$product['image_path']], is_array($gallery) ? $gallery : [])));
 $message = 'Olá! Tenho interesse na ' . $product['title'] . ' (' . $product['material'] . '). Gostaria de um orçamento.';
 $pageTitle = $product['title'] . ' | Alma Joias';
+$pageDescription = 'Conheça a peça ' . $product['title'] . ', em ' . $product['material'] . ', feita sob encomenda. Consulte os detalhes e peça um orçamento pelo WhatsApp.';
+$ogImage = product_image($images[0] ?? null);
+$bodyClass = 'product-page';
+$requiresRingSize = in_array($product['category'], ['alianca-casamento', 'alianca-noivado', 'aneis'], true);
 require __DIR__ . '/includes/header.php';
 ?>
 <nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="index.php">Início</a><span>/</span><a href="catalogo.php">Catálogo</a><span>/</span><span><?= e($product['title']) ?></span></nav>
 <section class="product-detail">
     <div class="detail-gallery">
-        <div class="detail-main-image"><img id="main-product-image" src="<?= e(product_image($images[0] ?? null)) ?>" alt="<?= e($product['title']) ?>"></div>
+        <button class="detail-main-image" type="button" aria-label="Ampliar foto de <?= e($product['title']) ?>">
+            <img id="main-product-image" src="<?= e(product_image($images[0] ?? null)) ?>" alt="">
+        </button>
         <?php if (count($images) > 1): ?>
             <div class="gallery-thumbnails">
                 <?php foreach ($images as $index => $image): ?>
-                    <button class="gallery-thumb <?= $index === 0 ? 'is-selected' : '' ?>" type="button" data-image="<?= e($image) ?>" aria-label="Ver foto <?= $index + 1 ?>">
+                    <button class="gallery-thumb <?= $index === 0 ? 'is-selected' : '' ?>" type="button" data-image="<?= e($image) ?>" aria-label="Ver foto <?= $index + 1 ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>">
                         <img src="<?= e(product_image($image)) ?>" alt="" loading="lazy">
                     </button>
                 <?php endforeach; ?>
@@ -46,12 +52,14 @@ require __DIR__ . '/includes/header.php';
             <div><span>Pedra</span><strong><?= e($product['stone'] ?: 'Sem pedra') ?></strong></div>
             <div><span>Produção</span><strong>Feita sob encomenda</strong></div>
         </div>
-        <label class="size-select">Aro
-            <select id="ring-size">
-                <option value="">Escolha seu aro</option>
-                <?php for ($size = 10; $size <= 35; $size++): ?><option value="<?= $size ?>"><?= $size ?></option><?php endfor; ?>
-            </select>
-        </label>
+        <?php if ($requiresRingSize): ?>
+            <label class="size-select">Aro
+                <select id="ring-size">
+                    <option value="">Escolha seu aro</option>
+                    <?php for ($size = 10; $size <= 35; $size++): ?><option value="<?= $size ?>"><?= $size ?></option><?php endfor; ?>
+                </select>
+            </label>
+        <?php endif; ?>
         <a class="button button-dark whatsapp-cta" id="whatsapp-quote" data-product="<?= e($product['title']) ?>" data-material="<?= e($product['material']) ?>" data-phone="<?= e(whatsapp_number()) ?>" href="<?= e(whatsapp_url($message)) ?>" target="_blank" rel="noopener noreferrer">
             Fazer orçamento no WhatsApp <span aria-hidden="true">↗</span>
         </a>

@@ -8,6 +8,9 @@
     <a href="catalogo.php">Explore o catálogo <span aria-hidden="true">↗</span></a>
     <small>© <?= date('Y') ?> Alma Joias. Cada peça, uma história.</small>
 </footer>
-<script src="assets/js/app.js" defer></script>
+<?php if (($bodyClass ?? '') !== 'product-page'): ?>
+    <?php require __DIR__ . '/whatsapp-float.php'; ?>
+<?php endif; ?>
+<script src="assets/js/app.js?v=<?= (int) filemtime(__DIR__ . '/../assets/js/app.js') ?>" defer></script>
 </body>
 </html>

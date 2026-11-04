@@ -27,6 +27,8 @@ includes/
   functions.php
   header.php
   footer.php
+  picture.php             # imagens responsivas com WebP e fallback JPEG
+  whatsapp-float.php
 uploads/                 # imagens enviadas no painel
 database/schema.sql
 index.php
@@ -61,12 +63,14 @@ Para produção, use HTTPS, defina credenciais fortes nas variáveis de ambiente
 
 ## Funcionalidades
 
-- Página inicial com proposta de valor e acesso ao catálogo.
-- Catálogo com filtros por categoria e material.
-- Página de produto com galeria, descrição técnica, seleção de aro e orçamento com mensagem pré-preenchida no WhatsApp.
+- Página inicial com proposta de valor, processo em etapas, galeria do ateliê e dúvidas frequentes.
+- Catálogo com filtros por categoria e material em botões fáceis de usar no celular.
+- Página de produto com galeria ampliável, navegação por toque, descrição técnica, seleção de aro para anéis e alianças e orçamento no WhatsApp com link da peça.
+- Acessibilidade básica com link para pular ao conteúdo, navegação por teclado e suporte a preferência por movimento reduzido.
+- Imagens locais em WebP com fallback JPEG e metadados para compartilhamento social.
 - Painel com autenticação, proteção CSRF e operações de criação, leitura, edição e exclusão de produtos.
 - Upload de imagens limitado a JPEG, PNG e WebP, com verificação MIME e tamanho máximo de 5 MB por imagem. A galeria aceita várias fotos.
 
-O preço é apenas estimativo; o orçamento final deve ser confirmado pelo atendimento. As fotos demonstrativas dos produtos iniciais vêm do Unsplash. A galeria da página inicial usa as fotos locais em `assets/images/`; adicione ou substitua os arquivos nessa pasta e atualize as referências em `index.php` para trocar essa seleção.
+O preço é apenas estimativo; o orçamento final deve ser confirmado pelo atendimento. As fotos demonstrativas dos produtos iniciais vêm do Unsplash. A galeria da página inicial usa as fotos locais otimizadas em `assets/images/`; adicione ou substitua os arquivos nessa pasta e atualize as referências em `index.php` para trocar essa seleção.
 
 “Alma Joias” é um nome provisório usado no layout. Substitua pelo nome e pela identidade do seu negócio antes de publicar.
