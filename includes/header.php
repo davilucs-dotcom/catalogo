@@ -6,7 +6,16 @@ $requestHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
 if (!preg_match('/\A[a-zA-Z0-9.:[\]-]+\z/', $requestHost)) {
     $requestHost = 'localhost';
 }
-$scheme = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' ? 'https' : 'http';
+$isHttps = !empty($_SERVER['HTTPS']) && strtolower((string) $_SERVER['HTTPS']) !== 'off';
+$remoteAddress = $_SERVER['REMOTE_ADDR'] ?? '';
+$trustedProxyAddresses = array_filter(array_map('trim', explode(',', getenv('TRUSTED_PROXY_IPS') ?: '')));
+if (!$isHttps && is_string($remoteAddress) && in_array($remoteAddress, $trustedProxyAddresses, true)) {
+    $forwardedProto = $_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '';
+    if (is_string($forwardedProto)) {
+        $isHttps = strtolower(trim(explode(',', $forwardedProto)[0])) === 'https';
+    }
+}
+$scheme = $isHttps ? 'https' : 'http';
 $basePath = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
 $baseUrl = $scheme . '://' . $requestHost . ($basePath === '/' || $basePath === '.' ? '' : rtrim($basePath, '/')) . '/';
 $ogImage = $ogImage ?? 'assets/images/joia-07-aliancas.jpg';

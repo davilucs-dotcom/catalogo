@@ -344,7 +344,12 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .chip:hover { border-color: var(--gold); }
 .chip.is-active { color: var(--white); border-color: var(--deep); background: var(--deep); }
 .catalog-result-count { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 20px; margin-top: 40px; color: var(--muted); font-size: 13px; }
+.pagination a { padding: 9px 13px; border: 1px solid var(--line); background: var(--white); }
+.pagination a:hover { border-color: var(--gold); color: var(--gold); }
 .detail-main-image { position: relative; width: 100%; padding: 0; overflow: hidden; border: 0; color: inherit; background: #eeece6; text-align: left; cursor: zoom-in; touch-action: pan-y; }
+.detail-main-image img { transition: opacity .2s ease; }
+.detail-main-image img.is-changing { opacity: .35; }
 .gallery-thumb { width: 78px; }
 .zoom-hint { position: absolute; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 30px; background: rgba(255,254,250,.92); font-size: 12px; pointer-events: none; }
 .lightbox { width: 100%; height: 100%; max-width: 100vw; max-height: 100vh; padding: 0; border: 0; background: rgba(20,18,16,.94); }

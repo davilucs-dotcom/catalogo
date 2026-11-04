@@ -41,6 +41,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'featured' => isset($_POST['featured']) ? 1 : 0,
         'is_active' => isset($_POST['is_active']) ? 1 : 0,
     ]);
+    $form['price_from'] = str_replace(',', '.', $form['price_from']);
+    $form['average_weight'] = str_replace(',', '.', $form['average_weight']);
 
     if ($form['title'] === '' || $form['description'] === '' || !isset(categories()[$form['category']]) || !isset(materials()[$form['material']])) {
         $error = 'Preencha o nome, a descrição, a categoria e o material.';
@@ -124,8 +126,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <label>Descrição<textarea name="description" rows="5" required><?= e($form['description']) ?></textarea></label>
         <div class="admin-form-row">
-            <label>Preço estimado (R$)<input type="number" name="price_from" min="0" step="0.01" value="<?= e((string) $form['price_from']) ?>" placeholder="Ex.: 1890.00"></label>
-            <label>Gramatura média (g)<input type="number" name="average_weight" min="0" step="0.01" value="<?= e((string) $form['average_weight']) ?>" placeholder="Ex.: 4.50"></label>
+            <label>Preço estimado (R$)<input type="text" name="price_from" inputmode="decimal" value="<?= e((string) $form['price_from']) ?>" placeholder="Ex.: 1890,00"></label>
+            <label>Gramatura média (g)<input type="text" name="average_weight" inputmode="decimal" value="<?= e((string) $form['average_weight']) ?>" placeholder="Ex.: 4,50"></label>
         </div>
         <label>Pedra<input name="stone" maxlength="120" value="<?= e($form['stone']) ?>" placeholder="Ex.: Diamante, zircônia ou sem pedra"></label>
         <label>Foto principal<input type="file" name="image" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG ou WebP. Até 5 MB. Se não enviar, a foto atual será mantida.</small></label>

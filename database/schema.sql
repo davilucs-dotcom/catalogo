@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS products (
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_products_category (category),
     INDEX idx_products_material (material),
-    INDEX idx_products_active_featured (is_active, featured)
+    INDEX idx_products_active_featured (is_active, featured),
+    INDEX idx_catalog_filters (is_active, category, material)
 );
 
 INSERT INTO products

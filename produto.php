@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
                 </select>
             </label>
         <?php endif; ?>
-        <a class="button button-dark whatsapp-cta" id="whatsapp-quote" data-product="<?= e($product['title']) ?>" data-material="<?= e($product['material']) ?>" data-phone="<?= e(whatsapp_number()) ?>" href="<?= e(whatsapp_url($message)) ?>" target="_blank" rel="noopener noreferrer">
+        <a class="button button-dark whatsapp-cta" id="whatsapp-quote" data-product="<?= e($product['title']) ?>" data-material="<?= e($product['material']) ?>" data-price="<?= e(money($product['price_from'])) ?>" data-phone="<?= e(whatsapp_number()) ?>" href="<?= e(whatsapp_url($message)) ?>" target="_blank" rel="noopener noreferrer">
             Fazer orçamento no WhatsApp <span aria-hidden="true">↗</span>
         </a>
         <p class="made-to-order">Dúvidas sobre o aro ou personalização? A gente te ajuda.</p>

@@ -1,4 +1,6 @@
 Options -Indexes
-<FilesMatch "\.(php|phtml|phar|php[0-9]*)$">
+Options -ExecCGI
+RemoveHandler .php .phtml .phar .php3 .php4 .php5 .php7 .php8 .cgi .fcgi .pl .fpl .rb
+<FilesMatch "(?i)\.(php[0-9]*|phtml|phar|cgi|fcgi|pl|fpl|rb|html?|xml|js|swf|svg)$">
     Require all denied
 </FilesMatch>

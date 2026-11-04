@@ -93,18 +93,77 @@ function save_uploaded_image(array $file): string
     if (($file['size'] ?? 0) > 5 * 1024 * 1024) {
         throw new RuntimeException('A imagem deve ter no máximo 5 MB.');
     }
-
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $mime = $finfo->file($file['tmp_name']);
-    $extensions = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
-    if (!isset($extensions[$mime])) {
-        throw new RuntimeException('Use uma imagem JPEG, PNG ou WebP.');
+    $temporaryPath = $file['tmp_name'] ?? '';
+    if (!is_string($temporaryPath) || !is_uploaded_file($temporaryPath)) {
+        throw new RuntimeException('O arquivo enviado não pôde ser validado.');
     }
 
-    $filename = bin2hex(random_bytes(16)) . '.' . $extensions[$mime];
+    $finfo = new finfo(FILEINFO_MIME_TYPE);
+    $mime = $finfo->file($temporaryPath);
+    $mimeLoaders = [
+        'image/jpeg' => 'imagecreatefromjpeg',
+        'image/png' => 'imagecreatefrompng',
+        'image/webp' => 'imagecreatefromwebp',
+    ];
+    if (!isset($mimeLoaders[$mime])) {
+        throw new RuntimeException('Use uma imagem JPEG, PNG ou WebP.');
+    }
+    if (!function_exists('imagewebp') || !function_exists($mimeLoaders[$mime])) {
+        throw new RuntimeException('Ative o suporte a GD e WebP na configuração do PHP para enviar imagens.');
+    }
+
+    $imageInfo = getimagesize($temporaryPath);
+    if ($imageInfo === false || $imageInfo['mime'] !== $mime) {
+        throw new RuntimeException('O arquivo enviado não é uma imagem válida.');
+    }
+    $width = (int) $imageInfo[0];
+    $height = (int) $imageInfo[1];
+    if ($width < 1 || $height < 1 || $width * $height > 12000000) {
+        throw new RuntimeException('A imagem deve ter no máximo 12 megapixels.');
+    }
+
+    $source = $mimeLoaders[$mime]($temporaryPath);
+    if ($source === false) {
+        throw new RuntimeException('Não foi possível processar a imagem enviada.');
+    }
+
+    $scale = min(1, 1200 / max($width, $height));
+    $targetWidth = max(1, (int) round($width * $scale));
+    $targetHeight = max(1, (int) round($height * $scale));
+    $resized = imagecreatetruecolor($targetWidth, $targetHeight);
+    if ($resized === false) {
+        imagedestroy($source);
+        throw new RuntimeException('Não foi possível preparar a imagem enviada.');
+    }
+
+    imagealphablending($resized, false);
+    imagesavealpha($resized, true);
+    imagefill($resized, 0, 0, imagecolorallocatealpha($resized, 0, 0, 0, 127));
+    $resampled = imagecopyresampled($resized, $source, 0, 0, 0, 0, $targetWidth, $targetHeight, $width, $height);
+    imagedestroy($source);
+    if (!$resampled) {
+        imagedestroy($resized);
+        throw new RuntimeException('Não foi possível redimensionar a imagem enviada.');
+    }
+
+    $filename = bin2hex(random_bytes(16)) . '.webp';
     $destination = __DIR__ . '/../uploads/' . $filename;
-    if (!move_uploaded_file($file['tmp_name'], $destination)) {
-        throw new RuntimeException('Não foi possível salvar a imagem enviada.');
+    try {
+        if (!imagewebp($resized, $destination, 82)) {
+            if (is_file($destination)) {
+                unlink($destination);
+            }
+            throw new RuntimeException('Não foi possível converter a imagem para WebP.');
+        }
+    } finally {
+        imagedestroy($resized);
+    }
+    $fileSize = is_file($destination) ? filesize($destination) : false;
+    if ($fileSize === false || $fileSize === 0) {
+        if (is_file($destination)) {
+            unlink($destination);
+        }
+        throw new RuntimeException('Não foi possível salvar a imagem convertida.');
     }
 
     return 'uploads/' . $filename;

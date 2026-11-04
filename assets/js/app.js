@@ -42,10 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const sizeSelect = document.querySelector('#ring-size');
     const quoteLink = document.querySelector('#whatsapp-quote');
     if (quoteLink) {
-        const { product: title, material, phone } = quoteLink.dataset;
+        const { product: title, material, price, phone } = quoteLink.dataset;
         const updateQuote = () => {
             const size = sizeSelect && sizeSelect.value ? ` Aro ${sizeSelect.value}.` : '';
-            const message = `Olá! Tenho interesse na peça ${title}${material ? ` (${material})` : ''}.${size} Gostaria de um orçamento.\n${window.location.href.split('#')[0]}`;
+            const message = `Olá! Tenho interesse na peça ${title}${material ? ` (${material})` : ''}.${size} Preço estimado: ${price || 'Sob consulta'}. Gostaria de um orçamento.\n${window.location.href.split('#')[0]}`;
             quoteLink.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
         };
 
@@ -66,7 +66,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             current = (index + thumbs.length) % thumbs.length;
             const thumb = thumbs[current];
+            mainImage.classList.add('is-changing');
+            mainImage.addEventListener('load', () => mainImage.classList.remove('is-changing'), { once: true });
+            mainImage.addEventListener('error', () => mainImage.classList.remove('is-changing'), { once: true });
             mainImage.src = thumb.dataset.image;
+            if (mainImage.complete) {
+                mainImage.classList.remove('is-changing');
+            }
             thumbs.forEach((item) => {
                 item.classList.remove('is-selected');
                 item.setAttribute('aria-pressed', 'false');
