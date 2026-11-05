@@ -78,7 +78,7 @@ create-admin.php         # criação segura do primeiro usuário (CLI)
 
 Para produção, use HTTPS, defina credenciais fortes nas variáveis de ambiente, desabilite a listagem de diretórios e configure o servidor para impedir a execução de scripts dentro de `uploads/`. O `.htaccess` incluído também bloqueia execução/listagem no Apache.
 
-Para instalações existentes, aplique uma vez o índice adicional executando `database/migrations/001_catalog_filters.sql` no banco `catalogo_joias`. Instalações novas já recebem esse índice pelo `database/schema.sql`.
+Para instalações existentes, aplique uma vez o índice adicional executando `database/migrations/001_catalog_filters.sql` no banco `catalogo_joias`. Instalações novas já recebem esse índice pelo `database/schema.sql`. A migração `database/migrations/002_local_seed_images.sql` substitui as fotos externas dos produtos de demonstração por imagens locais do projeto, somente quando os registros ainda usam as URLs originais.
 
 ## Funcionalidades
 

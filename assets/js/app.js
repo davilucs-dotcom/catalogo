@@ -39,6 +39,46 @@ document.addEventListener('DOMContentLoaded', () => {
         window.addEventListener('scroll', updateHeader, { passive: true });
     }
 
+    const hero = document.querySelector('[data-hero-carousel]');
+    if (hero) {
+        const slides = Array.from(hero.querySelectorAll('.hero-slide'));
+        const dots = Array.from(hero.querySelectorAll('[data-hero-slide]'));
+        const currentLabel = hero.querySelector('[data-hero-current]');
+        let currentSlide = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
+        const showSlide = (index) => {
+            if (!slides.length) {
+                return;
+            }
+
+            currentSlide = (index + slides.length) % slides.length;
+            slides.forEach((slide, slideIndex) => {
+                const isActive = slideIndex === currentSlide;
+                slide.classList.toggle('is-active', isActive);
+                slide.setAttribute('aria-hidden', String(!isActive));
+            });
+            dots.forEach((dot, dotIndex) => {
+                const isActive = dotIndex === currentSlide;
+                dot.classList.toggle('is-active', isActive);
+                dot.setAttribute('aria-pressed', String(isActive));
+            });
+            if (currentLabel) {
+                currentLabel.textContent = String(currentSlide + 1).padStart(2, '0');
+            }
+        };
+
+        const previousButton = hero.querySelector('[data-hero-previous]');
+        const nextButton = hero.querySelector('[data-hero-next]');
+        if (previousButton) {
+            previousButton.addEventListener('click', () => showSlide(currentSlide - 1));
+        }
+        if (nextButton) {
+            nextButton.addEventListener('click', () => showSlide(currentSlide + 1));
+        }
+        dots.forEach((dot) => {
+            dot.addEventListener('click', () => showSlide(Number(dot.dataset.heroSlide)));
+        });
+    }
+
     const sizeSelect = document.querySelector('#ring-size');
     const quoteLink = document.querySelector('#whatsapp-quote');
     if (quoteLink) {

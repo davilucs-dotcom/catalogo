@@ -2,8 +2,21 @@
 require_once __DIR__ . '/includes/bootstrap.php';
 
 $featuredProducts = database()->query(
-    'SELECT id, title, slug, material, price_from, image_path FROM products WHERE is_active = 1 AND featured = 1 ORDER BY created_at DESC LIMIT 3'
+    'SELECT id, title, slug, material, price_from, image_path FROM products WHERE is_active = 1 AND featured = 1 ORDER BY created_at DESC LIMIT 4'
 )->fetchAll();
+
+$categories = [
+    ['title' => 'Alianças de casamento', 'image' => 'joia-07-aliancas', 'alt' => 'Par de alianças douradas em estojo claro', 'slug' => 'alianca-casamento'],
+    ['title' => 'Alianças de noivado', 'image' => 'joia-07-aliancas', 'alt' => 'Alianças douradas para noivado em estojo claro', 'slug' => 'alianca-noivado'],
+    ['title' => 'Anéis', 'image' => 'joia-03-anel-esmeralda-formatura', 'alt' => 'Anel dourado com pedra verde', 'slug' => 'aneis'],
+    ['title' => 'Outras joias', 'image' => 'joia-06-pulseiras-elo', 'alt' => 'Pulseiras douradas de elos', 'slug' => 'outras-joias'],
+];
+
+$heroSlides = [
+    ['image' => 'joia-07-aliancas', 'alt' => 'Par de alianças douradas em estojo claro'],
+    ['image' => 'joia-03-anel-esmeralda-formatura', 'alt' => 'Anel dourado com pedra verde em estojo'],
+    ['image' => 'joia-02-anel-coracao', 'alt' => 'Anel dourado com detalhe de coração'],
+];
 
 $atelier = [
     ['joia-02-anel-coracao', 'Anel dourado com desenho de coração em caixa preta', 'Detalhes feitos à mão', 'is-large'],
@@ -26,37 +39,90 @@ $pageDescription = 'Alianças e joias em ouro 18k e prata feitas à mão. Conver
 $ogImage = 'assets/images/joia-07-aliancas.jpg';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="hero">
-    <div class="hero-image">
-        <?= picture('joia-07-aliancas', 'Par de alianças douradas em um estojo claro', [
-            'loading' => 'eager',
-            'priority' => true,
-            'width' => 590,
-            'height' => 1042,
-            'sizes' => '(max-width: 650px) 100vw, 50vw',
-        ]) ?>
+<section class="hero" aria-label="Destaques Alma Joias" data-hero-carousel>
+    <div class="hero-slides">
+        <?php foreach ($heroSlides as $index => $slide): ?>
+            <div class="hero-slide <?= $index === 0 ? 'is-active' : '' ?>" aria-hidden="<?= $index === 0 ? 'false' : 'true' ?>">
+                <?= picture($slide['image'], $slide['alt'], [
+                    'class' => 'hero-slide-image',
+                    'loading' => $index === 0 ? 'eager' : 'lazy',
+                    'priority' => $index === 0,
+                    'width' => 1200,
+                    'height' => 900,
+                    'sizes' => '100vw',
+                ]) ?>
+            </div>
+        <?php endforeach; ?>
     </div>
     <div class="hero-content">
-        <span class="eyebrow"><span class="eyebrow-line"></span> ALIANÇAS E JOIAS SOB ENCOMENDA</span>
-        <h1>O ouro muda.<br><em>A história permanece.</em></h1>
-        <p>Peças feitas à mão, sob medida para acompanhar o que realmente importa — inclusive com o ouro que já é seu.</p>
+        <span class="eyebrow"><span class="eyebrow-line"></span> ALMA JOIAS · FEITAS PARA A SUA HISTÓRIA</span>
+        <h1>Uma joia para<br><em>o que importa.</em></h1>
+        <p>Alianças e criações feitas à mão, sob encomenda e com espaço para a sua história — inclusive a do ouro que já é seu.</p>
         <ul class="hero-chips" aria-label="Diferenciais">
             <li>Ouro 18k e prata</li>
             <li>Feito à mão</li>
-            <li>Pesagem em vídeo</li>
+            <li>Sob encomenda</li>
         </ul>
         <div class="hero-actions">
             <a class="button button-dark" href="catalogo.php">Ver catálogo <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="<?= e(whatsapp_url('Olá! Quero fazer um orçamento de uma joia sob encomenda.')) ?>" target="_blank" rel="noopener noreferrer">Orçamento no WhatsApp</a>
+            <a class="button button-outline hero-whatsapp" href="<?= e(whatsapp_url('Olá! Quero fazer um orçamento de uma joia sob encomenda.')) ?>" target="_blank" rel="noopener noreferrer">Fale com a gente</a>
         </div>
-        <div class="hero-note"><span class="note-sparkle" aria-hidden="true">✳</span> Do primeiro desenho ao último polimento,<br>cada detalhe tem intenção.</div>
+        <div class="hero-controls">
+            <button type="button" class="hero-arrow" data-hero-previous aria-label="Destaque anterior">←</button>
+            <div class="hero-pagination" aria-label="Escolher destaque">
+                <?php foreach ($heroSlides as $index => $slide): ?>
+                    <button type="button" class="hero-dot <?= $index === 0 ? 'is-active' : '' ?>" data-hero-slide="<?= $index ?>" aria-label="Mostrar destaque <?= $index + 1 ?>: <?= e($slide['alt']) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>"></button>
+                <?php endforeach; ?>
+            </div>
+            <button type="button" class="hero-arrow" data-hero-next aria-label="Próximo destaque">→</button>
+            <span class="hero-counter" aria-live="polite"><span data-hero-current>01</span> / <?= count($heroSlides) < 10 ? '0' : '' ?><?= count($heroSlides) ?></span>
+        </div>
     </div>
 </section>
 
 <section class="trust-strip" aria-label="Diferenciais">
     <div><span class="trust-icon" aria-hidden="true">✳</span><span>Feito à mão<br><small>no nosso ateliê</small></span></div>
-    <div><span class="trust-icon" aria-hidden="true">◈</span><span>Ouro 18k e prata<br><small>com pesagem registrada</small></span></div>
+    <div><span class="trust-icon" aria-hidden="true">◈</span><span>Ouro 18k e prata<br><small>seu ouro pesado em vídeo</small></span></div>
     <div><span class="trust-icon" aria-hidden="true">♡</span><span>Sob medida<br><small>para você e para durar</small></span></div>
+</section>
+
+<section class="section category-section" aria-labelledby="category-title">
+    <div class="section-heading">
+        <div><span class="eyebrow">ENCONTRE A SUA</span><h2 id="category-title">Escolha por <em>estilo.</em></h2></div>
+        <a class="text-link" href="catalogo.php">Ver todas as joias <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="category-grid">
+        <?php foreach ($categories as $category): ?>
+            <a class="category-card" href="catalogo.php?categoria=<?= urlencode($category['slug']) ?>">
+                <?= picture($category['image'], $category['alt'], ['sizes' => '(max-width: 650px) 80vw, 33vw']) ?>
+                <span class="category-card-label"><strong><?= e($category['title']) ?></strong><span aria-hidden="true">↗</span></span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<section class="section collection-section featured-section">
+    <div class="section-heading">
+        <div><span class="eyebrow">ESCOLHAS DO ATELIÊ</span><h2>Peças para <em>marcar momentos.</em></h2></div>
+        <a class="text-link" href="catalogo.php">Explorar o catálogo <span aria-hidden="true">↗</span></a>
+    </div>
+    <?php if ($featuredProducts): ?>
+        <div class="product-grid">
+            <?php foreach ($featuredProducts as $product): ?>
+                <article class="product-card">
+                    <a class="product-image" href="produto.php?slug=<?= urlencode($product['slug']) ?>" aria-label="Ver <?= e($product['title']) ?>">
+                        <img src="<?= e(product_image($product['image_path'])) ?>" alt="<?= e($product['title']) ?>" loading="lazy">
+                        <span class="image-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <div class="product-meta"><span><?= e($product['material']) ?></span><span><?= e(money($product['price_from'])) ?></span></div>
+                    <h3><a href="produto.php?slug=<?= urlencode($product['slug']) ?>"><?= e($product['title']) ?></a></h3>
+                    <a class="product-detail-link" href="produto.php?slug=<?= urlencode($product['slug']) ?>">Conheça a peça <span aria-hidden="true">→</span></a>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    <?php else: ?>
+        <p class="empty-note">Estamos preparando novidades. <a href="catalogo.php">Explore o catálogo completo.</a></p>
+    <?php endif; ?>
 </section>
 
 <section class="section value-section">
@@ -106,30 +172,6 @@ require __DIR__ . '/includes/header.php';
         <?php endforeach; ?>
     </div>
     <a class="button button-dark atelier-contact" href="<?= e(whatsapp_url('Olá! Vi as peças do ateliê e gostaria de saber mais sobre uma joia.')) ?>" target="_blank" rel="noopener noreferrer">Gostou de alguma? Fale com a gente <span aria-hidden="true">↗</span></a>
-</section>
-
-<section class="section collection-section">
-    <div class="section-heading">
-        <div><span class="eyebrow">DO CATÁLOGO</span><h2>Escolhas que contam<br><em>a sua história.</em></h2></div>
-        <a class="text-link" href="catalogo.php">Ver todas as peças <span aria-hidden="true">↗</span></a>
-    </div>
-    <?php if ($featuredProducts): ?>
-        <div class="product-grid">
-            <?php foreach ($featuredProducts as $product): ?>
-                <article class="product-card">
-                    <a class="product-image" href="produto.php?slug=<?= urlencode($product['slug']) ?>" aria-label="Ver <?= e($product['title']) ?>">
-                        <img src="<?= e(product_image($product['image_path'])) ?>" alt="<?= e($product['title']) ?>" loading="lazy">
-                        <span class="image-arrow" aria-hidden="true">↗</span>
-                    </a>
-                    <div class="product-meta"><span><?= e($product['material']) ?></span><span><?= e(money($product['price_from'])) ?></span></div>
-                    <h3><a href="produto.php?slug=<?= urlencode($product['slug']) ?>"><?= e($product['title']) ?></a></h3>
-                    <a class="product-detail-link" href="produto.php?slug=<?= urlencode($product['slug']) ?>">Conheça a peça <span aria-hidden="true">→</span></a>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    <?php else: ?>
-        <p class="empty-note">Estamos preparando novidades. <a href="catalogo.php">Explore o catálogo completo.</a></p>
-    <?php endif; ?>
 </section>
 
 <section class="section faq-section" aria-labelledby="faq-titulo">
